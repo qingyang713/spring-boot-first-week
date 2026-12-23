@@ -1,11 +1,47 @@
-### 查询参数
-GET http://localhost:8080/user?name=Tom HTTP/1.1
+@baseUrl = http://localhost:8080
 
-### 路径参数
-GET http://localhost:8080/user/abc HTTP/1.1
-
-### POST 请求体
-POST http://localhost:8080/user HTTP/1.1
+### 1. 登录（先执行这个，自动把 token 存入 {{token}}）
+# @name login
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
-{"name":"小明","age":18}
+{"username": "admin", "password": "123456"}
+
+> {%
+  client.global.set("token", response.body.data);
+%}
+
+### 2. 注册新用户
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{"username": "newuser", "password": "123456"}
+
+### 3. 当前登录用户（验证鉴权）
+GET {{baseUrl}}/tasks/whoami
+Authorization: Bearer {{token}}
+
+### 4. 查全部任务
+GET {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+
+### 5. 分页 + 条件查询
+GET {{baseUrl}}/tasks/page?pageNum=1&pageSize=2&status=0&keyword=投
+Authorization: Bearer {{token}}
+
+### 6. 新增任务
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title": "写简历", "priority": 3}
+
+### 7. 参数校验失败演示（空标题 -> HTTP 400）
+POST {{baseUrl}}/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title": ""}
+
+### 8. 未带 token 访问（-> HTTP 401）
+GET {{baseUrl}}/tasks

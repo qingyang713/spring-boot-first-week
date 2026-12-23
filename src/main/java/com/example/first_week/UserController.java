@@ -1,5 +1,6 @@
 package com.example.first_week;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -22,4 +23,13 @@ public class UserController {
     public String create(@RequestBody UserRequest req) {
         return "创建用户：" + req.getName() + "，年龄：" + req.getAge();
     }
+
+    @Value("${app.name}")
+    private String appName;
+
+    @GetMapping("/app")
+    public String appInfo() {
+        return "应用名：" + appName;
+    }
+
 }

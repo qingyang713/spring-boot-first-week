@@ -31,3 +31,6 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### 本地数据库密码，不要提交到公开仓库 ###
+src/main/resources/application.yml
