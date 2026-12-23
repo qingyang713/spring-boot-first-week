@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Task Manager · Java 后端实战项目
 
 一个从零搭建的 Spring Boot 任务管理系统，覆盖 REST API、MySQL 持久化、MyBatis-Plus 分页与条件查询、参数校验、事务、JWT 登录鉴权等 Java 后端核心能力。
@@ -118,3 +119,15 @@ src/main/java/com/example/first_week/
 - 任务按用户隔离：创建时记录 `created_by`，查询时带上 `userId` 条件
 - 用 Docker Compose 编排 MySQL 与应用，实现一键启动
 - 补充单元测试与集成测试
+
+## 学习阶段保留的演示接口
+
+项目由第一周练习逐步演进而来，以下基础接口仍保留（均需 Token）：
+
+- `GET /user?name=xxx` — 查询参数示例（`@RequestParam`）
+- `GET /user/{id}` — 路径参数示例（`@PathVariable`）
+- `POST /user` — JSON 请求体示例（`@RequestBody`）
+- `GET /app` — 读取 `@Value("${app.name}")` 配置示例
+- `GET /db/users`、`GET /db/accounts` — MyBatis-Plus `selectList` 示例
+- `GET /users/age?min=20`、`GET /users/search?keyword=o`、`GET /users/filter` — `LambdaQueryWrapper` 条件查询示例
+- `GET /transfer` — `@Transactional` 事务示例
