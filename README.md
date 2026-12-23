@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Task Manager · Java 后端实战项目
 
 一个从零搭建的 Spring Boot 任务管理系统，覆盖 REST API、MySQL 持久化、MyBatis-Plus 分页与条件查询、参数校验、事务、JWT 登录鉴权等 Java 后端核心能力。
